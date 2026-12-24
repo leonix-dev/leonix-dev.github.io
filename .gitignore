@@ -1,0 +1,10 @@
+_site/
+api/
+content/
+repos/
+obj/
+.vs/
+.idea/
+*.user
+.DS_Store
+*.log

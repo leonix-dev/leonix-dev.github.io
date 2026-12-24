@@ -1,0 +1,77 @@
+- name: Home
+  href: index.md
+- name: DbRelay
+  href: content/dbrelay/getting-started.md
+  items:
+    - name: Getting started
+      href: content/dbrelay/getting-started.md
+    - name: Configuration
+      href: content/dbrelay/configuration.md
+    - name: Architecture
+      href: content/dbrelay/architecture.md
+    - name: PostgreSQL
+      href: content/dbrelay/postgres.md
+    - name: SQL Server
+      href: content/dbrelay/sqlserver.md
+    - name: Oracle
+      href: content/dbrelay/oracle.md
+    - name: MySQL and MariaDB
+      href: content/dbrelay/mysql.md
+    - name: Per-key ordering
+      href: content/dbrelay/ordering.md
+    - name: EF Core
+      href: content/dbrelay/efcore.md
+    - name: Outbox plus inbox
+      href: content/dbrelay/outbox-plus-inbox.md
+    - name: Reliability
+      href: content/dbrelay/reliability.md
+    - name: Troubleshooting
+      href: content/dbrelay/troubleshooting.md
+    - name: Migrating from a hand-rolled outbox
+      href: content/dbrelay/migrating-from-hand-rolled-outbox.md
+    - name: API reference
+      href: api/dbrelay/toc.yml
+- name: OnceGuard
+  href: content/onceguard/getting-started.md
+  items:
+    - name: Getting started
+      href: content/onceguard/getting-started.md
+    - name: Configuration
+      href: content/onceguard/configuration.md
+    - name: Architecture
+      href: content/onceguard/architecture.md
+    - name: Leased mode
+      href: content/onceguard/leased-mode.md
+    - name: Reliability
+      href: content/onceguard/reliability.md
+    - name: Performance
+      href: content/onceguard/performance.md
+    - name: Troubleshooting
+      href: content/onceguard/troubleshooting.md
+    - name: FAQ
+      href: content/onceguard/faq.md
+    - name: API reference
+      href: api/onceguard/toc.yml
+- name: HookShield
+  href: content/hookshield/getting-started.md
+  items:
+    - name: Getting started
+      href: content/hookshield/getting-started.md
+    - name: Configuration
+      href: content/hookshield/configuration.md
+    - name: Architecture
+      href: content/hookshield/architecture.md
+    - name: Reliability
+      href: content/hookshield/reliability.md
+    - name: Troubleshooting
+      href: content/hookshield/troubleshooting.md
+    - name: API reference
+      href: api/hookshield/toc.yml
+- name: Patterns
+  href: docs/patterns.md
+- name: Contributing
+  href: docs/contributing.md
+- name: Security
+  href: docs/security.md
+- name: Roadmap
+  href: docs/roadmap.md

@@ -1,0 +1,103 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+
+jobs:
+  build:
+    name: Build documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: site
+
+      # The guides and API reference come from the product repositories. Until the first tagged releases of
+      # OnceGuard and HookShield, main is the only ref to use. Replace with release tags or commit SHAs after release.
+      - name: Check out DbRelay
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: Manish-1kumar/DbRelay
+          ref: main
+          path: site/repos/dbrelay
+
+      - name: Check out OnceGuard
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: Manish-1kumar/OnceGuard
+          ref: main
+          path: site/repos/onceguard
+
+      - name: Check out HookShield
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: Manish-1kumar/HookShield
+          ref: main
+          path: site/repos/hookshield
+          submodules: recursive
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install DocFX
+        run: dotnet tool install -g docfx --version 2.82.0
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-docs-${{ hashFiles('site/repos/**/Directory.Packages.props', 'site/repos/**/*.csproj', 'site/repos/**/global.json') }}
+          restore-keys: nuget-${{ runner.os }}-docs-
+
+      - name: Prepare content
+        run: ./scripts/prepare-content.sh
+        working-directory: site
+
+      - name: Extract API metadata
+        run: docfx metadata docfx.json
+        working-directory: site
+
+      - name: Build site
+        run: docfx build docfx.json --warningsAsErrors false
+        working-directory: site
+
+      - name: Disable Jekyll
+        run: touch _site/.nojekyll
+        working-directory: site
+
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        id: pages
+
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: site/_site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
