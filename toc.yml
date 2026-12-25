@@ -63,6 +63,8 @@
       href: content/hookshield/architecture.md
     - name: Reliability
       href: content/hookshield/reliability.md
+    - name: Performance
+      href: content/hookshield/performance.md
     - name: Troubleshooting
       href: content/hookshield/troubleshooting.md
     - name: API reference
