@@ -3,9 +3,9 @@
 Report vulnerabilities privately through GitHub private vulnerability reporting on the affected repository. Do not open
 a public issue.
 
-- [DbRelay security policy](https://github.com/Manish-1kumar/DbRelay/blob/main/SECURITY.md)
-- [OnceGuard security policy](https://github.com/Manish-1kumar/OnceGuard/blob/main/SECURITY.md)
-- [HookShield security policy](https://github.com/Manish-1kumar/HookShield/blob/main/SECURITY.md)
+- [DbRelay security policy](https://github.com/leonix-dev/DbRelay/blob/main/SECURITY.md)
+- [OnceGuard security policy](https://github.com/leonix-dev/OnceGuard/blob/main/SECURITY.md)
+- [HookShield security policy](https://github.com/leonix-dev/HookShield/blob/main/SECURITY.md)
 
 ## Summary
 

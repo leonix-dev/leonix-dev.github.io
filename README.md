@@ -24,4 +24,4 @@ docfx build docfx.json
 Set `DBRELAY_DIR`, `ONCEGUARD_DIR` and `HOOKSHIELD_DIR` to read the guides from other folders. The API metadata still
 uses `repos/`.
 
-Part of [Leonix](https://github.com/Manish-1kumar). MIT licensed.
+Part of [Leonix](https://github.com/leonix-dev). MIT licensed.

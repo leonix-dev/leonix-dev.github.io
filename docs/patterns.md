@@ -18,7 +18,7 @@ crash rolls everything back, so the retry is processed normally.
 
 - Full guide: [Outbox plus inbox in one transaction](../content/dbrelay/outbox-plus-inbox.md)
 - Hand-rolled version without OnceGuard: `samples/IdempotentConsumer.Sample` in the DbRelay repository
-- A full order flow sample across DbRelay, HookShield and OnceGuard: the `samples` repository (`Manish-1kumar/samples`)
+- A full order flow sample across DbRelay, HookShield and OnceGuard: the `samples` repository (`leonix-dev/samples`)
 
 ## Reliable outgoing webhooks
 

@@ -33,21 +33,21 @@ jobs:
       - name: Check out DbRelay
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: Manish-1kumar/DbRelay
+          repository: leonix-dev/DbRelay
           ref: main
           path: site/repos/dbrelay
 
       - name: Check out OnceGuard
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: Manish-1kumar/OnceGuard
+          repository: leonix-dev/OnceGuard
           ref: main
           path: site/repos/onceguard
 
       - name: Check out HookShield
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: Manish-1kumar/HookShield
+          repository: leonix-dev/HookShield
           ref: main
           path: site/repos/hookshield
           submodules: recursive
